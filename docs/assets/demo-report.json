@@ -1,0 +1,50 @@
+{
+  "findings": [],
+  "item_hit_rates": {
+    "ember": 0.2206375,
+    "gold": 0.5906875,
+    "moonsteel": 0.21859166666666666,
+    "phoenix_relic": 0.031033333333333333,
+    "starforged_blade": 0.0466625
+  },
+  "item_quantities": {
+    "ember": 117315,
+    "gold": 1892060,
+    "moonsteel": 78671,
+    "phoenix_relic": 7448,
+    "starforged_blade": 11199
+  },
+  "item_roll_hits": {
+    "ember": 52953,
+    "gold": 141765,
+    "moonsteel": 52462,
+    "phoenix_relic": 7448,
+    "starforged_blade": 11199
+  },
+  "passed": true,
+  "players": 2000,
+  "rolls_per_player": 120,
+  "seed": 20260730,
+  "source": "loot.toml",
+  "spec_fingerprint": "4c6feb926f42049d223a3ef643d11258510668609d058b332183568a8ba51c89",
+  "targets": [
+    {
+      "expectation": "legendary-access",
+      "first_hit_p50": 14,
+      "first_hit_p90": 20,
+      "first_hit_p95": 22,
+      "first_hit_p99": 25,
+      "hit_rate": 0.07769583333333334,
+      "hit_rate_ci95_high": 0.07877357816647927,
+      "hit_rate_ci95_low": 0.07663160715102398,
+      "hit_rolls": 18647,
+      "max_dry_streak_observed": 29,
+      "player_max_dry_streak_p95": 25,
+      "player_max_dry_streak_p99": 28,
+      "selector": "tag:legendary",
+      "unreached_players": 0,
+      "unreached_rate": 0.0
+    }
+  ],
+  "total_rolls": 240000
+}

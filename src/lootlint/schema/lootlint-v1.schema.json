@@ -1,0 +1,145 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://kanadek.github.io/lootlint/schema/lootlint-v1.schema.json",
+  "title": "LootLint specification v1",
+  "type": "object",
+  "required": ["version", "root", "items", "tables"],
+  "additionalProperties": false,
+  "properties": {
+    "version": { "const": 1 },
+    "root": { "type": "string", "minLength": 1 },
+    "simulation": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "players": { "type": "integer", "minimum": 1 },
+        "rolls_per_player": { "type": "integer", "minimum": 1 },
+        "seed": { "type": "integer" }
+      }
+    },
+    "items": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "label": { "type": "string", "minLength": 1 },
+          "tags": {
+            "type": "array",
+            "items": { "type": "string", "minLength": 1 },
+            "uniqueItems": true
+          },
+          "value": { "type": "number" }
+        }
+      }
+    },
+    "tables": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["entries"],
+        "additionalProperties": false,
+        "properties": {
+          "draws": { "type": "integer", "minimum": 1 },
+          "replacement": { "type": "boolean" },
+          "entries": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "$ref": "#/$defs/entry" }
+          }
+        }
+      }
+    },
+    "pity": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": { "$ref": "#/$defs/pity" }
+        },
+        {
+          "type": "array",
+          "items": {
+            "allOf": [
+              { "$ref": "#/$defs/pity" },
+              {
+                "type": "object",
+                "required": ["id"],
+                "properties": { "id": { "type": "string", "minLength": 1 } }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "expectations": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/expectation" }
+    }
+  },
+  "$defs": {
+    "entry": {
+      "type": "object",
+      "required": ["weight"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "item": { "type": "string", "minLength": 1 },
+        "table": { "type": "string", "minLength": 1 },
+        "nothing": { "const": true },
+        "weight": { "type": "integer", "minimum": 1 },
+        "quantity": {
+          "oneOf": [
+            { "type": "integer", "minimum": 1 },
+            {
+              "type": "array",
+              "prefixItems": [
+                { "type": "integer", "minimum": 1 },
+                { "type": "integer", "minimum": 1 }
+              ],
+              "minItems": 2,
+              "maxItems": 2
+            }
+          ]
+        }
+      },
+      "oneOf": [
+        { "required": ["item"] },
+        { "required": ["table"] },
+        { "required": ["nothing"] }
+      ]
+    },
+    "pity": {
+      "type": "object",
+      "required": ["table", "entry"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "table": { "type": "string", "minLength": 1 },
+        "entry": { "type": "string", "minLength": 1 },
+        "starts_after": { "type": "integer", "minimum": 0 },
+        "add_weight_per_miss": { "type": "integer", "minimum": 0 },
+        "guarantee_at": { "type": "integer", "minimum": 1 },
+        "reset_on_hit": { "type": "boolean" }
+      }
+    },
+    "expectation": {
+      "type": "object",
+      "required": ["id"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "item": { "type": "string", "minLength": 1 },
+        "tag": { "type": "string", "minLength": 1 },
+        "min_hit_rate": { "type": "number", "minimum": 0, "maximum": 1 },
+        "max_hit_rate": { "type": "number", "minimum": 0, "maximum": 1 },
+        "max_p99_first_hit": { "type": "integer", "minimum": 0 },
+        "max_dry_streak": { "type": "integer", "minimum": 0 },
+        "hard_pity_required": { "type": "boolean" }
+      },
+      "oneOf": [
+        { "required": ["item"] },
+        { "required": ["tag"] }
+      ]
+    }
+  }
+}

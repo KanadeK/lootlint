@@ -1,0 +1,66 @@
+{
+  "version": 1,
+  "root": "raid_chest",
+  "simulation": {
+    "players": 500,
+    "rolls_per_player": 40,
+    "seed": 20260730
+  },
+  "items": {
+    "coin": {
+      "label": "Raid Coin",
+      "tags": ["currency"]
+    },
+    "sigil": {
+      "label": "Boss Sigil",
+      "tags": ["rare"]
+    },
+    "mount": {
+      "label": "Glasswing Mount",
+      "tags": ["legendary"]
+    }
+  },
+  "tables": {
+    "raid_chest": {
+      "draws": 2,
+      "replacement": false,
+      "entries": [
+        {
+          "id": "coins",
+          "item": "coin",
+          "weight": 80,
+          "quantity": [5, 10]
+        },
+        {
+          "id": "sigil",
+          "item": "sigil",
+          "weight": 18
+        },
+        {
+          "id": "mount",
+          "item": "mount",
+          "weight": 2
+        }
+      ]
+    }
+  },
+  "pity": {
+    "mount_ceiling": {
+      "table": "raid_chest",
+      "entry": "mount",
+      "starts_after": 20,
+      "add_weight_per_miss": 4,
+      "guarantee_at": 40,
+      "reset_on_hit": true
+    }
+  },
+  "expectations": [
+    {
+      "id": "mount-access",
+      "item": "mount",
+      "max_p99_first_hit": 40,
+      "max_dry_streak": 39,
+      "hard_pity_required": true
+    }
+  ]
+}

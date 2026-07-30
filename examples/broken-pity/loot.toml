@@ -1,0 +1,37 @@
+version = 1
+root = "raid_boss"
+
+[simulation]
+players = 1000
+rolls_per_player = 80
+seed = 20260730
+
+[items.scrap]
+label = "Scrap"
+tags = ["common"]
+
+[items.crown]
+label = "Astral Crown"
+tags = ["legendary"]
+
+[tables.raid_boss]
+draws = 1
+replacement = true
+
+[[tables.raid_boss.entries]]
+id = "scrap"
+item = "scrap"
+weight = 999
+
+[[tables.raid_boss.entries]]
+id = "crown"
+item = "crown"
+weight = 1
+
+[[expectations]]
+id = "legendary-promise"
+tag = "legendary"
+min_hit_rate = 0.005
+max_p99_first_hit = 40
+max_dry_streak = 39
+hard_pity_required = true

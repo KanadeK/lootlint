@@ -1,0 +1,42 @@
+name: Bug report
+description: Report reproducible incorrect parsing, selection, metrics, or replay
+title: "[Bug] "
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Remove proprietary data and credentials before submitting.
+  - type: input
+    id: version
+    attributes:
+      label: LootLint version
+      placeholder: "0.1.0"
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Minimal sanitized specification and command
+      description: Include the smallest TOML/JSON and exact command that reproduces the problem.
+    validations:
+      required: true
+  - type: textarea
+    id: observed
+    attributes:
+      label: Observed result
+      description: Include the exit code and relevant rule IDs or replay message.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected selection semantics
+    validations:
+      required: true
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Data review
+      options:
+        - label: I removed credentials, player data, and unreleased proprietary identifiers.
+          required: true

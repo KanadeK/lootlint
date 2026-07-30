@@ -1,0 +1,53 @@
+version = 1
+root = "featured_banner"
+
+[simulation]
+players = 3000
+rolls_per_player = 100
+seed = 20260730
+
+[items.memory_shard]
+label = "Memory Shard"
+tags = ["common", "currency"]
+
+[items.rare_hero]
+label = "Rare Hero"
+tags = ["rare", "hero"]
+
+[items.featured_hero]
+label = "Featured Hero"
+tags = ["featured", "hero"]
+
+[tables.featured_banner]
+draws = 1
+replacement = true
+
+[[tables.featured_banner.entries]]
+id = "common"
+item = "memory_shard"
+weight = 920
+
+[[tables.featured_banner.entries]]
+id = "rare"
+item = "rare_hero"
+weight = 70
+
+[[tables.featured_banner.entries]]
+id = "featured"
+item = "featured_hero"
+weight = 10
+
+[pity.featured_pity]
+table = "featured_banner"
+entry = "featured"
+starts_after = 60
+add_weight_per_miss = 25
+guarantee_at = 90
+reset_on_hit = true
+
+[[expectations]]
+id = "featured-ceiling"
+item = "featured_hero"
+max_p99_first_hit = 90
+max_dry_streak = 89
+hard_pity_required = true

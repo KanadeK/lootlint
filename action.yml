@@ -1,0 +1,67 @@
+name: LootLint audit
+description: Run a deterministic loot-table simulation and enforce project-owned budgets
+author: KanadeK
+
+branding:
+  icon: target
+  color: orange
+
+inputs:
+  spec:
+    description: Path to a LootLint TOML or JSON specification
+    required: true
+  python-version:
+    description: Python version used for the dependency-free LootLint runtime
+    required: false
+    default: "3.13"
+  players:
+    description: Optional player-count override
+    required: false
+    default: ""
+  rolls:
+    description: Optional rolls-per-player override
+    required: false
+    default: ""
+  seed:
+    description: Optional base-seed override
+    required: false
+    default: ""
+  format:
+    description: "Output format: console, json, markdown, html, or sarif"
+    required: false
+    default: console
+  output:
+    description: Optional output file path
+    required: false
+    default: ""
+
+runs:
+  using: composite
+  steps:
+    - name: Set up Python
+      uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+      with:
+        python-version: ${{ inputs.python-version }}
+
+    - name: Install LootLint
+      shell: bash
+      env:
+        LOOTLINT_ACTION_PATH: ${{ github.action_path }}
+      run: python -m pip install --disable-pip-version-check "$LOOTLINT_ACTION_PATH"
+
+    - name: Audit loot specification
+      shell: bash
+      env:
+        INPUT_SPEC: ${{ inputs.spec }}
+        INPUT_PLAYERS: ${{ inputs.players }}
+        INPUT_ROLLS: ${{ inputs.rolls }}
+        INPUT_SEED: ${{ inputs.seed }}
+        INPUT_FORMAT: ${{ inputs.format }}
+        INPUT_OUTPUT: ${{ inputs.output }}
+      run: |
+        args=(audit "$INPUT_SPEC" --format "$INPUT_FORMAT")
+        if [[ -n "$INPUT_PLAYERS" ]]; then args+=(--players "$INPUT_PLAYERS"); fi
+        if [[ -n "$INPUT_ROLLS" ]]; then args+=(--rolls "$INPUT_ROLLS"); fi
+        if [[ -n "$INPUT_SEED" ]]; then args+=(--seed "$INPUT_SEED"); fi
+        if [[ -n "$INPUT_OUTPUT" ]]; then args+=(--output "$INPUT_OUTPUT"); fi
+        python -m lootlint "${args[@]}"

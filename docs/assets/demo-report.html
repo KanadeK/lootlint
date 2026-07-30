@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>LootLint roguelike demo</title>
+  <style>
+    :root{--ink:#f5efe5;--muted:#aaa299;--panel:#181a1f;--line:#30333b;
+      --ember:#ff7043;--gold:#ffc857;--mint:#62d6a7;--bad:#ff6b7d}
+    *{box-sizing:border-box} body{margin:0;background:#0d0f13;color:var(--ink);
+      font:15px/1.55 ui-sans-serif,system-ui,sans-serif}
+    body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.3;
+      background:radial-gradient(circle at 15% 0,#5a2c1e 0,transparent 32rem),
+      radial-gradient(circle at 90% 20%,#3b3212 0,transparent 26rem)}
+    main{position:relative;width:min(1120px,calc(100% - 32px));margin:0 auto;padding:58px 0 80px}
+    header{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:end;
+      padding-bottom:26px;border-bottom:1px solid var(--line)}
+    .eyebrow{color:var(--gold);font:700 12px/1 ui-monospace,monospace;letter-spacing:.18em}
+    h1{font-size:clamp(36px,7vw,76px);line-height:.95;margin:14px 0 12px;letter-spacing:-.055em}
+    header p{margin:0;color:var(--muted);max-width:700px}
+    .stamp{padding:9px 13px;border:1px solid currentColor;border-radius:99px;font-weight:800;
+      color:var(--mint)}
+    .metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:26px 0}
+    .metric,.section{background:color-mix(in srgb,var(--panel) 92%,transparent);
+      border:1px solid var(--line);border-radius:16px;box-shadow:0 18px 60px #0005}
+    .metric{padding:18px;display:grid;gap:4px} .metric span,.metric small{color:var(--muted)}
+    .metric strong{font-size:28px;color:var(--gold)}
+    .section{margin-top:18px;padding:24px;overflow:auto} h2{margin:0 0 18px;font-size:20px}
+    table{width:100%;border-collapse:collapse;min-width:720px} th{color:var(--muted);
+      text-align:left;font-size:12px;text-transform:uppercase;letter-spacing:.08em}
+    th,td{padding:12px;border-bottom:1px solid var(--line)} td small{display:block;color:var(--muted)}
+    code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;color:#f1c9b8}
+    .bar-row{display:grid;grid-template-columns:minmax(150px,1fr) 3fr 84px 74px;gap:12px;
+      align-items:center;margin:11px 0} .bar-track{height:9px;background:#292c33;border-radius:99px;overflow:hidden}
+    .bar-track span{display:block;height:100%;background:linear-gradient(90deg,var(--ember),var(--gold));
+      border-radius:inherit} .bar-row b,.bar-row small{text-align:right} .bar-row small{color:var(--muted)}
+    ul{list-style:none;padding:0;margin:0} li{display:flex;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}
+    li>span{font:800 11px/1 ui-monospace,monospace;min-width:62px;padding-top:5px}
+    li.error>span{color:var(--bad)} li.warning>span{color:var(--gold)} li.note>span{color:var(--mint)}
+    li p{margin:4px 0 0;color:var(--muted)} details{margin-top:18px} pre{white-space:pre-wrap;color:var(--muted)}
+    footer{margin-top:24px;color:var(--muted);font-size:12px}
+    @media(max-width:720px){header{grid-template-columns:1fr}.metrics{grid-template-columns:1fr}
+      .bar-row{grid-template-columns:1fr 70px}.bar-track{grid-column:1/-1}.bar-row small{display:none}}
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <div><div class="eyebrow">DETERMINISTIC LOOT EVIDENCE</div>
+      <h1>LootLint roguelike demo</h1>
+      <p>loot.toml · SHA-256 4c6feb926f42049d…</p>
+    </div>
+    <div class="stamp">PASS</div>
+  </header>
+  <section class="metrics"><article class="metric"><span>Workload</span><strong>240,000</strong><small>2,000 players × 120 rolls</small></article><article class="metric"><span>Seed</span><strong>20260730</strong><small>stable SplitMix64 streams</small></article><article class="metric"><span>Gate</span><strong>PASS</strong><small>0 finding(s)</small></article></section>
+  <section class="section"><h2>Player-experience tails</h2>
+    <table><thead><tr><th>Expectation</th><th>Hit rate</th><th>p50</th><th>p95</th><th>p99</th><th>Max dry</th></tr></thead>
+    <tbody><tr><td><strong>legendary-access</strong><small>tag:legendary</small></td><td>7.7696%</td><td>14</td><td>22</td><td>25</td><td>29</td></tr></tbody></table>
+  </section>
+  <section class="section"><h2>Item hit rates per roll</h2><div class="bar-row"><code>gold</code><div class="bar-track"><span style="width:100.000%"></span></div><b>59.0688%</b><small>1,892,060 qty</small></div><div class="bar-row"><code>ember</code><div class="bar-track"><span style="width:37.353%"></span></div><b>22.0637%</b><small>117,315 qty</small></div><div class="bar-row"><code>moonsteel</code><div class="bar-track"><span style="width:37.006%"></span></div><b>21.8592%</b><small>78,671 qty</small></div><div class="bar-row"><code>starforged_blade</code><div class="bar-track"><span style="width:7.900%"></span></div><b>4.6663%</b><small>11,199 qty</small></div><div class="bar-row"><code>phoenix_relic</code><div class="bar-track"><span style="width:5.254%"></span></div><b>3.1033%</b><small>7,448 qty</small></div></section>
+  <section class="section"><h2>Findings</h2>
+    <ul><li class="note"><span>PASS</span><div>No findings.</div></li></ul>
+  </section>
+  <details class="section"><summary>Embedded deterministic JSON</summary><pre>{
+  &quot;item_hit_rates&quot;: {
+    &quot;ember&quot;: 0.2206375,
+    &quot;gold&quot;: 0.5906875,
+    &quot;moonsteel&quot;: 0.21859166666666666,
+    &quot;phoenix_relic&quot;: 0.031033333333333333,
+    &quot;starforged_blade&quot;: 0.0466625
+  },
+  &quot;item_quantities&quot;: {
+    &quot;ember&quot;: 117315,
+    &quot;gold&quot;: 1892060,
+    &quot;moonsteel&quot;: 78671,
+    &quot;phoenix_relic&quot;: 7448,
+    &quot;starforged_blade&quot;: 11199
+  },
+  &quot;item_roll_hits&quot;: {
+    &quot;ember&quot;: 52953,
+    &quot;gold&quot;: 141765,
+    &quot;moonsteel&quot;: 52462,
+    &quot;phoenix_relic&quot;: 7448,
+    &quot;starforged_blade&quot;: 11199
+  },
+  &quot;players&quot;: 2000,
+  &quot;rolls_per_player&quot;: 120,
+  &quot;seed&quot;: 20260730,
+  &quot;source&quot;: &quot;loot.toml&quot;,
+  &quot;spec_fingerprint&quot;: &quot;4c6feb926f42049d223a3ef643d11258510668609d058b332183568a8ba51c89&quot;,
+  &quot;targets&quot;: [
+    {
+      &quot;expectation&quot;: &quot;legendary-access&quot;,
+      &quot;first_hit_p50&quot;: 14,
+      &quot;first_hit_p90&quot;: 20,
+      &quot;first_hit_p95&quot;: 22,
+      &quot;first_hit_p99&quot;: 25,
+      &quot;hit_rate&quot;: 0.07769583333333334,
+      &quot;hit_rate_ci95_high&quot;: 0.07877357816647927,
+      &quot;hit_rate_ci95_low&quot;: 0.07663160715102398,
+      &quot;hit_rolls&quot;: 18647,
+      &quot;max_dry_streak_observed&quot;: 29,
+      &quot;player_max_dry_streak_p95&quot;: 25,
+      &quot;player_max_dry_streak_p99&quot;: 28,
+      &quot;selector&quot;: &quot;tag:legendary&quot;,
+      &quot;unreached_players&quot;: 0,
+      &quot;unreached_rate&quot;: 0.0
+    }
+  ],
+  &quot;total_rolls&quot;: 240000
+}
+</pre></details>
+  <footer>Generated locally by LootLint. No telemetry, remote assets, or wall-clock fields.</footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,33 @@
+name: Feature proposal
+description: Propose an executable capability with compatibility and recovery details
+title: "[Feature] "
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Game-development problem
+      description: Describe the current workflow and the evidence that is missing.
+    validations:
+      required: true
+  - type: textarea
+    id: behavior
+    attributes:
+      label: Executable behavior
+      description: Show an input, command or API call, expected output, and exit semantics.
+    validations:
+      required: true
+  - type: textarea
+    id: compatibility
+    attributes:
+      label: Determinism and compatibility
+      description: Explain whether the v1 specification, seed streams, or receipts would change.
+    validations:
+      required: true
+  - type: textarea
+    id: recovery
+    attributes:
+      label: Failure and recovery
+      description: Explain how users detect a failure and repair or roll back safely.
+    validations:
+      required: true

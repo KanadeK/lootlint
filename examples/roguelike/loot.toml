@@ -1,0 +1,107 @@
+version = 1
+root = "boss_chest"
+
+[simulation]
+players = 2000
+rolls_per_player = 120
+seed = 20260730
+
+[items.gold]
+label = "Gold"
+tags = ["currency", "common"]
+value = 1
+
+[items.ember]
+label = "Ember"
+tags = ["crafting", "common"]
+value = 4
+
+[items.moonsteel]
+label = "Moonsteel"
+tags = ["crafting", "rare"]
+value = 25
+
+[items.starforged_blade]
+label = "Starforged Blade"
+tags = ["equipment", "legendary"]
+value = 500
+
+[items.phoenix_relic]
+label = "Phoenix Relic"
+tags = ["relic", "legendary"]
+value = 650
+
+[tables.boss_chest]
+draws = 1
+replacement = true
+
+[[tables.boss_chest.entries]]
+id = "common"
+table = "common_pool"
+weight = 70
+
+[[tables.boss_chest.entries]]
+id = "rare"
+table = "rare_pool"
+weight = 25
+
+[[tables.boss_chest.entries]]
+id = "legendary"
+table = "legendary_pool"
+weight = 5
+
+[[tables.boss_chest.entries]]
+id = "empty"
+nothing = true
+weight = 10
+
+[tables.common_pool]
+draws = 2
+replacement = true
+
+[[tables.common_pool.entries]]
+item = "gold"
+weight = 80
+quantity = [4, 12]
+
+[[tables.common_pool.entries]]
+item = "ember"
+weight = 20
+quantity = [1, 3]
+
+[tables.rare_pool]
+draws = 1
+replacement = true
+
+[[tables.rare_pool.entries]]
+item = "moonsteel"
+weight = 100
+quantity = [1, 2]
+
+[tables.legendary_pool]
+draws = 1
+replacement = true
+
+[[tables.legendary_pool.entries]]
+item = "starforged_blade"
+weight = 60
+
+[[tables.legendary_pool.entries]]
+item = "phoenix_relic"
+weight = 40
+
+[pity.legendary_bad_luck_protection]
+table = "boss_chest"
+entry = "legendary"
+starts_after = 12
+add_weight_per_miss = 5
+guarantee_at = 30
+reset_on_hit = true
+
+[[expectations]]
+id = "legendary-access"
+tag = "legendary"
+min_hit_rate = 0.04
+max_p99_first_hit = 30
+max_dry_streak = 29
+hard_pity_required = true
