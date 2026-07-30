@@ -69,12 +69,11 @@ def _check_metadata() -> str:
     if missing:
         msg = f"required release files missing: {', '.join(missing)}"
         raise RuntimeError(msg)
-    for path in ROOT.rglob("*"):
-        if not path.is_file() or any(
-            part in {".git", ".venv", ".uv-cache", "release", "dist"}
-            for part in path.relative_to(ROOT).parts
-        ):
+    tracked = _run(["git", "ls-files", "-z"], capture=True).stdout.split("\x00")
+    for relative in tracked:
+        if not relative:
             continue
+        path = ROOT / relative
         if path == Path(__file__):
             continue
         if path.suffix.lower() not in {".md", ".py", ".toml", ".yml", ".yaml"}:
